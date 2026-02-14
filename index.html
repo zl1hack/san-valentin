@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Julieta 💖</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    text-align: center;
+}
+
+.card {
+    background: white;
+    padding: 45px;
+    border-radius: 25px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    max-width: 380px;
+    animation: fadeIn 1.5s ease;
+    position: relative;
+}
+
+h1 {
+    color: #e63946;
+}
+
+p {
+    color: #444;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.buttons {
+    margin-top: 30px;
+    height: 90px;
+    position: relative;
+}
+
+button {
+    padding: 14px 30px;
+    font-size: 16px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    position: absolute;
+    transition: 0.3s;
+}
+
+#yes {
+    background: #e63946;
+    color: white;
+    left: 0;
+}
+
+#yes:hover {
+    transform: scale(1.1);
+}
+
+#no {
+    background: #ddd;
+    color: #333;
+    right: 0;
+}
+
+.heart {
+    position: fixed;
+    font-size: 22px;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-110vh); opacity: 0; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="content">
+    <h1>Julieta 💖</h1>
+    <p>
+        Desde que llegaste a mi vida,<br>
+        todo es más bonito contigo.<br><br>
+        ¿Quieres ser mi <strong>San Valentín</strong>? 🌹
+    </p>
+
+    <div class="buttons">
+        <button id="yes" onclick="stepOne()">Sí 💕</button>
+        <button id="no" onclick="sayNo()">No 🙈</button>
+    </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+
+// El NO se mueve solo 😈
+setInterval(() => {
+    const area = document.querySelector(".buttons");
+    const maxX = area.offsetWidth - noBtn.offsetWidth;
+    const maxY = area.offsetHeight - noBtn.offsetHeight;
+
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + "px";
+}, 700);
+
+function stepOne() {
+    document.getElementById("content").innerHTML = `
+        <h1>😏</h1>
+        <p>
+            Sabía que dirías que sí…<br><br>
+            Entonces prepárate,<br>
+            porque  vamos a tener coito vete encuerando<br>
+            
+        </p>
+        <button onclick="stepTwo()">Siguiente ➡️</button>
+    `;
+    startHearts();
+}
+
+function stepTwo() {
+    document.getElementById("content").innerHTML = `
+        <h1>💖 Julieta 💖</h1>
+        <p>
+            Ya hablando en serio…<br><br>
+            Gracias por ser tú,<br>
+            por quedarte, por quererme<br>
+            y por hacer mi mundo mejor.<br><br>
+            Este San Valentín<br>
+            y todos los que vengan,<br>
+            los quiero contigo 🌹
+        </p>
+    `;
+}
+
+function sayNo() {
+    document.getElementById("content").innerHTML = `
+        <h1>💍😌</h1>
+        <p>
+            Nimodo…<br><br>
+            no se va apoder 💒<br>
+            pero tienes que poner que <strong>SÍ</strong>.<br><br>
+            Aparte ya nos casamos 😏💖
+        </p>
+        <button onclick="stepOne()">Sí 💕</button>
+    `;
+}
+
+function startHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = "💖";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.bottom = "0px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
